@@ -1,0 +1,15 @@
+﻿::deep .quickgrid tbody tr:has(td:empty:first-child) {
+    display: none !important;
+}
+
+::deep .quickgrid tbody tr:not(:has(td:not(:empty))) {
+    display: none !important;
+}
+
+::deep .table-striped tbody tr:nth-of-type(odd):not(:has(td:not(:empty))) {
+    display: none !important;
+}
+
+::deep .table-striped tbody tr:nth-of-type(even):not(:has(td:not(:empty))) {
+    display: none !important;
+}

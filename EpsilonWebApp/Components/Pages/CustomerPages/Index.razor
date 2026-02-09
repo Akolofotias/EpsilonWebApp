@@ -1,0 +1,103 @@
+﻿@page "/customers"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using EpsilonWebApp.Models
+@using EpsilonWebApp.Data
+@inject IDbContextFactory<EpsilonWebApp.Data.EpsilonWebAppContext> DbFactory
+
+<PageTitle>Customers</PageTitle>
+
+<h1>Customers</h1>
+<AuthorizeView Roles="Admin">
+    <Authorized>
+        <p>
+            <a href="customers/create" class="btn btn-primary">Create New</a>
+        </p>
+    </Authorized>
+</AuthorizeView>
+
+<div class="grid">
+<div class="table-responsive shadow-sm rounded border">
+    
+    <QuickGrid Class="table table-striped table-hover table-bordered align-middle mb-0"
+        Items="@FilteredCustomers" 
+        Pagination="@pagination">
+
+        <PropertyColumn Property="customer => customer.CompanyName" Sortable="true" Title="Company" />
+        <PropertyColumn Property="customer => customer.ContactName" Sortable="true" Title="Contact" />
+        <PropertyColumn Property="customer => customer.Address" />
+        <PropertyColumn Property="customer => customer.City" Sortable="true" />
+        <PropertyColumn Property="customer => customer.Region" />
+        <PropertyColumn Property="customer => customer.PostalCode" Title="Zip" />
+        <PropertyColumn Property="customer => customer.Country" Sortable="true" />
+        <PropertyColumn Property="customer => customer.Phone" />
+
+        <TemplateColumn Title="Actions" Class="text-center" Context="customer">
+            <div class="d-flex justify-content-center gap-2">
+                
+                <AuthorizeView Roles="Admin">
+                    <Authorized>
+                        <a href="@($"customers/edit?id={customer.Id}")" class="btn btn-sm btn-outline-primary" title="Edit">
+                            <i class="bi bi-pencil-fill"></i> 
+                        </a>
+                    </Authorized>
+                </AuthorizeView>
+
+                <a href="@($"customers/details?id={customer.Id}")" class="btn btn-sm btn-outline-info" title="Details">
+                    <i class="bi bi-info-circle-fill"></i> 
+                </a>
+
+                <AuthorizeView Roles="Admin">
+                    <Authorized>
+                        <a href="@($"customers/delete?id={customer.Id}")" class="btn btn-sm btn-outline-danger"title="Delete">
+                            <i class="bi bi-trash-fill"></i> 
+                        </a>
+                    </Authorized>
+                </AuthorizeView>
+            </div>
+        </TemplateColumn>
+
+    </QuickGrid>
+</div>
+</div>
+
+<div class="page-buttons">
+    Page:
+    @if (pagination.TotalItemCount.HasValue) {
+        for (var pageIndex = 0; pageIndex <= pagination.LastPageIndex; pageIndex++) {
+            var capturedIndex = pageIndex;
+            <button @onclick="@(() => GoToPageAsync(capturedIndex))"
+                    class="@PageButtonClass(capturedIndex) btn btn-primary "
+                    aria-current="@AriaCurrentValue(capturedIndex)"
+                    aria-label="Go to page @(pageIndex + 1)">
+                @(pageIndex + 1)
+            </button>
+        }
+    }
+</div>
+@code {
+    private EpsilonWebAppContext context = default!;
+
+    private PaginationState pagination = new PaginationState { ItemsPerPage = 10 };
+    private IQueryable<Customer>? FilteredCustomers { get; set; }
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+        FilteredCustomers = context.Customer;
+        pagination.TotalItemCountChanged += (sender, eventArgs) => StateHasChanged();
+    }
+    private async Task GoToPageAsync(int pageIndex)
+    {
+        await pagination.SetCurrentPageIndexAsync(pageIndex);
+    }
+
+    private string? PageButtonClass(int pageIndex)
+        => pagination.CurrentPageIndex == pageIndex ? "current" : null;
+
+    private string? AriaCurrentValue(int pageIndex)
+        => pagination.CurrentPageIndex == pageIndex ? "page" : null;
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

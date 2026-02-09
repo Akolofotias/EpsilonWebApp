@@ -1,0 +1,142 @@
+{
+  "info": {
+    "_postman_id": "79f9c63b-2451-4916-afd1-a72a1447e650",
+    "name": "EpsilonWebApp",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "10873752"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\": \"admin\",\r\n    \"password\": \"admin123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/auth/login",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetCustomers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/api/Customers",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "Customers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PostCustomer",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"companyName\": \"Epsilon Solutions (New Name)\",\r\n  \"contactName\": \"Γιώργος Παπαχαραλαμπους\",\r\n  \"address\": \"Λεωφόρος Κηφισίας 100\",\r\n  \"city\": \"Αθήνα\",\r\n  \"region\": \"Αττική\",\r\n  \"postalCode\": \"11526\",\r\n  \"country\": \"Ελλάδα\",\r\n  \"phone\": \"6900000000\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/api/Customers",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "Customers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PostCustomer Copy",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/api/Customers/78a115e7-64bb-4988-0302-08de67630c57",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "api",
+            "Customers",
+            "78a115e7-64bb-4988-0302-08de67630c57"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIxIiwidW5pcXVlX25hbWUiOiJhZG1pbiIsInJvbGUiOiJBZG1pbiIsIm5iZiI6MTc3MDYyMjc5OSwiZXhwIjoxNzcwNjI2Mzk5LCJpYXQiOjE3NzA2MjI3OTksImlzcyI6IkVwc2lsb25XZWJBcHAiLCJhdWQiOiJFcHNpbG9uV2ViQXBwVXNlcnMifQ.G9hsupx0-INPODcQ3uuVxSWJAP1vS9m55Sq6Yn2KYsg",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURL",
+      "value": ""
+    }
+  ]
+}

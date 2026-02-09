@@ -1,0 +1,48 @@
+﻿@page "/login"
+@layout LoginLayout
+@using EpsilonWebApp.Components.Layout
+@using Microsoft.AspNetCore.Authorization
+@attribute [AllowAnonymous]
+
+<h3 class="h3 mb-3 fw-normal" style="color:white">Please sign in</h3>
+
+<form action="/auth/login" method="post">
+
+    <AntiforgeryToken />
+    <input type="hidden" name="returnUrl" value="@ReturnUrl" />
+
+    <div class="mb-3">
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text"
+                   name="username"
+                   class="form-control"
+                   placeholder="Enter username"
+                   required />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password"
+                   name="password"
+                   class="form-control"
+                   placeholder="Enter password"
+                   required />
+        </div>
+    </div>
+    <button class="btn btn-primary w-100 py-2" type="submit">Login</button>
+
+    @if (!string.IsNullOrEmpty(Error)) {
+        <div class="text-danger mt-2">@Error</div>
+    }
+</form>
+
+@code {
+    [SupplyParameterFromQuery]
+    public string? ReturnUrl { get; set; }
+
+    [SupplyParameterFromQuery(Name = "error")]
+    public string? Error { get; set; }
+}
