@@ -1,6 +1,78 @@
 ﻿@page "/"
-<PageTitle>Home</PageTitle>
+@using Microsoft.AspNetCore.Components.Authorization
 
-<h1>Hello, world!</h1>
+<PageTitle>Home | Epsilon Web App</PageTitle>
 
-Welcome to your new app.
+<div class="container py-4">
+    <div class="p-5 mb-4 bg-light rounded-3 shadow-sm border">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold text-primary">Epsilon Enterprise Manager</h1>
+            <p class="col-md-8 fs-4">
+                A modern, full-stack <strong>.NET 9 Blazor Web App</strong> demonstrating enterprise-grade architecture.
+                Featuring hybrid authentication, advanced data grids, and clean separation of concerns.
+            </p>
+                <div class="mt-4">                
+                <a href="customers" class="btn btn-primary btn-lg px-4 gap-3">
+                    <i class="bi bi-people-fill me-2"></i>Manage Customers
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-5 text-center">
+        <span class="badge rounded-pill bg-dark me-2 p-2">.NET 9</span>
+        <span class="badge rounded-pill bg-primary me-2 p-2">Blazor Interactive</span>
+        <span class="badge rounded-pill bg-success me-2 p-2">EF Core</span>
+        <span class="badge rounded-pill bg-info text-dark me-2 p-2">SQL Server</span>
+        <span class="badge rounded-pill bg-warning text-dark me-2 p-2">JWT & Cookie Auth</span>
+    </div>
+
+    <div class="row align-items-md-stretch">
+        <div class="col-md-4 mb-4">
+            <div class="h-100 p-4 text-white bg-dark rounded-3 shadow-sm">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="bi bi-shield-lock-fill fs-2 me-2 text-warning"></i>
+                    <h2 class="h4 mb-0">Hybrid Security</h2>
+                </div>
+                <p>
+                    Implementing a dual-layer security model. 
+                    <strong>Cookie Authentication</strong> for the interactive UI and 
+                    <strong>JWT Bearer Tokens</strong> for the stateless Web API, ensuring secure access across all endpoints.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="h-100 p-4 bg-light border rounded-3 shadow-sm">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="bi bi-table fs-2 me-2 text-primary"></i>
+                    <h2 class="h4 mb-0">Advanced Data Grid</h2>
+                </div>
+                <p>
+                    Utilizing the <code>QuickGrid</code> component with efficient pagination and filtering. 
+                    The backend is optimized with SQL Server indexing to handle large datasets seamlessly.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="h-100 p-4 bg-light border rounded-3 shadow-sm">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="bi bi-diagram-3-fill fs-2 me-2 text-success"></i>
+                    <h2 class="h4 mb-0">Clean Architecture</h2>
+                </div>
+                <p>
+                    Built with testability in mind using <strong>Dependency Injection</strong> and generic services.
+                    Includes unit tests for logic (NamePrinter) and integration tests for API endpoints.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pt-3 mt-4 text-muted border-top text-center">
+        Epsilon Web App &copy; 2025 · 
+        <a href="https://github.com/Akolofotias/EpsilonWebApp" target="_blank" class="text-decoration-none">
+            <i class="bi bi-github"></i> View Source Code
+        </a>
+    </footer>
+</div>
